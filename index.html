@@ -1,0 +1,1376 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="《河底诗人之诗》- 一个高中生在现代结构性困境中对意义感缺失的诗意反抗">
+  <title>河底诗人之诗 | 诗集网站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.cn">
+  <link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin>
+  <link href="https://fonts.googleapis.cn/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       CSS 变量定义 - 水墨与代码的碰撞
+       ============================================ */
+    :root {
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-light: #10b981;
+      --primary-glow: rgba(5, 150, 105, 0.4);
+      --ink-black: #1a1a1a;
+      --ink-gray: #4a4a4a;
+      --paper-white: #fafaf8;
+      --paper-cream: #f5f5f0;
+      --gold: #c9a227;
+      --gold-light: #d4af37;
+      --bg-dark: #0d0d0d;
+      --bg-card: rgba(26, 26, 26, 0.9);
+      --text-primary: #f0fdf4;
+      --text-secondary: #a7f3d0;
+      --text-muted: #9ca3af;
+      --gradient-primary: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%);
+      --shadow-glow: 0 0 60px rgba(5, 150, 105, 0.2);
+      --shadow-card: 0 12px 48px rgba(0, 0, 0, 0.5);
+      --transition-smooth: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+      --font-serif: 'Ma Shan Zheng', 'ZCOOL XiaoWei', 'Noto Serif SC', 'SimSun', serif;
+    }
+
+    /* ============================================
+       全局重置与基础样式
+       ============================================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ============================================
+       动画定义
+       ============================================ */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(60px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(2deg); }
+    }
+
+    @keyframes inkSpread {
+      0% { transform: scale(0); opacity: 0; }
+      50% { opacity: 0.8; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    @keyframes typewriter {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      0%, 50% { border-color: var(--primary); }
+      51%, 100% { border-color: transparent; }
+    }
+
+    .fade-in { animation: fadeIn 1.2s ease-out forwards; }
+    .fade-in-up { animation: fadeInUp 1s ease-out forwards; }
+    .delay-1 { animation-delay: 0.2s; opacity: 0; }
+    .delay-2 { animation-delay: 0.4s; opacity: 0; }
+    .delay-3 { animation-delay: 0.6s; opacity: 0; }
+    .delay-4 { animation-delay: 0.8s; opacity: 0; }
+    .delay-5 { animation-delay: 1s; opacity: 0; }
+
+    /* ============================================
+       固定导航栏 - 毛玻璃效果
+       ============================================ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      background: rgba(13, 13, 13, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(5, 150, 105, 0.15);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--ink-black), var(--ink-gray));
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--gold);
+    }
+
+    .logo-text {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-family: var(--font-mono);
+      transition: var(--transition-smooth);
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--primary);
+      transition: width 0.4s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-light);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ============================================
+       英雄区 - 水墨意境
+       ============================================ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 水墨晕染背景 */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100%;
+      left: -100%;
+      width: 300%;
+      height: 300%;
+      background: 
+        radial-gradient(ellipse at 30% 20%, rgba(5, 150, 105, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 80%, rgba(201, 162, 39, 0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.02) 0%, transparent 70%);
+      animation: pulse 15s ease-in-out infinite;
+    }
+
+    /* 代码雨效果装饰 */
+    .code-rain {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.03;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--primary);
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      text-align: center;
+      max-width: 900px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 诗句打字机效果 */
+    .hero-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--text-muted);
+      margin-bottom: 48px;
+      letter-spacing: 2px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(48px, 10vw, 96px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, #b8860b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 80px rgba(201, 162, 39, 0.3);
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-mono);
+      font-size: clamp(14px, 2vw, 18px);
+      color: var(--primary-light);
+      margin-bottom: 8px;
+      letter-spacing: 3px;
+    }
+
+    .hero-tagline {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 48px;
+      line-height: 2;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* 按钮样式 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 36px;
+      border-radius: 4px;
+      font-size: 15px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+      cursor: pointer;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.8s, height 0.8s;
+    }
+
+    .btn:active::before {
+      width: 400px;
+      height: 400px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      border: 1px solid var(--primary);
+      box-shadow: 0 4px 20px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 40px var(--primary-glow);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid rgba(5, 150, 105, 0.4);
+    }
+
+    .btn-outline:hover {
+      background: rgba(5, 150, 105, 0.1);
+      border-color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    /* ============================================
+       核心思想区 - 视觉冲击
+       ============================================ */
+    .core-idea {
+      padding: 120px 48px;
+      background: linear-gradient(180deg, var(--bg-dark) 0%, rgba(5, 150, 105, 0.03) 50%, var(--bg-dark) 100%);
+      position: relative;
+    }
+
+    .core-container {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .core-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 4vw, 40px);
+      line-height: 1.6;
+      color: var(--text-primary);
+      margin-bottom: 48px;
+      position: relative;
+    }
+
+    .core-quote::before,
+    .core-quote::after {
+      content: '"';
+      font-size: 80px;
+      color: var(--primary);
+      opacity: 0.3;
+      position: absolute;
+      font-family: var(--font-serif);
+    }
+
+    .core-quote::before {
+      top: -30px;
+      left: -40px;
+    }
+
+    .core-quote::after {
+      bottom: -60px;
+      right: -20px;
+    }
+
+    .core-desc {
+      font-size: 17px;
+      color: var(--text-muted);
+      line-height: 2;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* 对比卡片 - AI vs 诗人 */
+    .contrast-cards {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 32px;
+      max-width: 1000px;
+      margin: 64px auto 0;
+      align-items: stretch;
+    }
+
+    .contrast-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(5, 150, 105, 0.15);
+      border-radius: 12px;
+      padding: 32px;
+      text-align: left;
+    }
+
+    .contrast-card.ai {
+      border-color: rgba(239, 68, 68, 0.2);
+    }
+
+    .contrast-card.poet {
+      border-color: rgba(5, 150, 105, 0.3);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .contrast-card h4 {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .contrast-card.ai h4 {
+      color: #ef4444;
+    }
+
+    .contrast-card.poet h4 {
+      color: var(--primary-light);
+    }
+
+    .contrast-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      font-family: var(--font-mono);
+    }
+
+    .contrast-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: var(--gold);
+      opacity: 0.6;
+    }
+
+    /* ============================================
+       三个辑子展示
+       ============================================ */
+    .sections {
+      padding: 120px 48px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* 辑子卡片 */
+    .poem-sections {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .poem-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      margin-bottom: 120px;
+      align-items: center;
+    }
+
+    .poem-section:nth-child(even) {
+      direction: rtl;
+    }
+
+    .poem-section:nth-child(even) > * {
+      direction: ltr;
+    }
+
+    .poem-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .poem-visual {
+      position: relative;
+    }
+
+    .poem-number {
+      font-family: var(--font-serif);
+      font-size: 180px;
+      font-weight: 700;
+      color: rgba(5, 150, 105, 0.08);
+      line-height: 1;
+      position: absolute;
+      top: -40px;
+      left: -20px;
+    }
+
+    .poem-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(5, 150, 105, 0.15);
+      border-radius: 16px;
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+    }
+
+    .poem-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(5, 150, 105, 0.4);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .poem-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient-primary);
+    }
+
+    .poem-card-title {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .poem-card-subtitle {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--primary);
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    .poem-card-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 24px;
+    }
+
+    .poem-works {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .poem-works li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .poem-works li::before {
+      content: '◆';
+      color: var(--primary);
+      font-size: 8px;
+    }
+
+    /* 金句区块 */
+    .poem-quotes {
+      background: rgba(5, 150, 105, 0.05);
+      border-left: 2px solid var(--primary);
+      padding: 20px 24px;
+      margin-top: 24px;
+    }
+
+    .poem-quotes p {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      color: var(--text-muted);
+      font-style: italic;
+      line-height: 1.8;
+      margin-bottom: 8px;
+    }
+
+    .poem-quotes p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 诗集封面展示 */
+    .poem-cover {
+      background: linear-gradient(135deg, var(--paper-white) 0%, var(--paper-cream) 100%);
+      border-radius: 12px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-image {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .cover-image:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    }
+    
+    .about-frame img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ============================================
+       互动问答区
+       ============================================ */
+    .qa-section {
+      padding: 120px 48px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    .qa-item {
+      margin-bottom: 32px;
+      border: 1px solid rgba(201, 162, 39, 0.3);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .qa-item:hover {
+      border-color: var(--gold);
+      box-shadow: 0 4px 20px rgba(201, 162, 39, 0.2);
+      background: rgba(240, 240, 240, 0.3);
+    }
+    
+    .qa-item.active {
+      background: rgba(240, 240, 240, 0.5);
+    }
+    
+    .qa-item.active:hover {
+      background: rgba(240, 240, 240, 0.5);
+    }
+    
+    .qa-question {
+      padding: 20px 24px;
+      background: rgba(255, 255, 255, 0.95);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s ease;
+    }
+    
+    .qa-question:hover {
+      background: rgba(201, 162, 39, 0.1);
+    }
+    
+    .qa-question h3 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--ink-black);
+      margin: 0;
+      font-weight: normal;
+    }
+    
+    .qa-toggle {
+      font-size: 24px;
+      color: var(--gold);
+      transition: transform 0.3s ease;
+    }
+    
+    .qa-item.active .qa-toggle {
+      transform: rotate(45deg);
+    }
+    
+    .qa-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      background: rgba(255, 255, 255, 0.9);
+    }
+    
+    .qa-item.active .qa-answer {
+      max-height: 200px;
+      padding: 20px 24px;
+    }
+    
+    .qa-answer p {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--ink-black);
+      margin: 0;
+      line-height: 1.8;
+    }
+
+    .cover-price {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ============================================
+       关于作者区
+       ============================================ */
+    .about {
+      padding: 120px 48px;
+      background: linear-gradient(180deg, transparent 0%, rgba(201, 162, 39, 0.03) 50%, transparent 100%);
+    }
+
+    .about-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-visual {
+      text-align: center;
+    }
+
+    .about-frame {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, var(--paper-white), var(--paper-cream));
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .about-frame::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 4px;
+    }
+
+    .about-content h2 {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .about-content p {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 2;
+      margin-bottom: 20px;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .highlight-item {
+      text-align: center;
+      padding: 24px 16px;
+      background: rgba(5, 150, 105, 0.05);
+      border: 1px solid rgba(5, 150, 105, 0.15);
+      border-radius: 12px;
+    }
+
+    .highlight-number {
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .highlight-label {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+
+
+    /* ============================================
+       页脚
+       ============================================ */
+    .footer {
+      padding: 48px;
+      border-top: 1px solid rgba(5, 150, 105, 0.1);
+      text-align: center;
+    }
+
+    .footer p {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-quote {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+
+    .purchase-note {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    /* ============================================
+       响应式设计
+       ============================================ */
+    @media (max-width: 968px) {
+      .navbar {
+        padding: 0 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero, .core-idea, .sections, .about {
+        padding: 100px 24px 60px;
+      }
+
+      .contrast-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .contrast-divider {
+        transform: rotate(90deg);
+        margin: -16px 0;
+      }
+
+      .poem-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .poem-section:nth-child(even) {
+        direction: ltr;
+      }
+
+      .poem-visual {
+        order: -1;
+      }
+
+      .about-container {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .about-highlights {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-title {
+        font-size: 48px;
+      }
+
+      .poem-number {
+        font-size: 120px;
+      }
+
+      .poem-card {
+        padding: 32px 24px;
+      }
+
+      .about-highlights {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ============================================
+       固定导航栏
+       ============================================ -->
+  <nav class="navbar" role="navigation" aria-label="主导航">
+    <a href="#" class="logo">
+      <div class="logo-icon">詩</div>
+      <span class="logo-text">金陵人</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#core">核心思想</a></li>
+      <li><a href="#sections">三辑概览</a></li>
+      <li><a href="#qa">互动环节</a></li>
+      <li><a href="#about">关于作者</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============================================
+       英雄区 - 诗集标题与主题
+       ============================================ -->
+  <section class="hero">
+    <!-- 代码雨装饰 -->
+    <div class="code-rain">
+      const poet = { name: "溺水者", mission: "点灯人" };<br>
+      while(alive) { write(); resist(); }<br>
+      // AI: "诗歌已死"<br>
+      // 诗人: "我选择溺水"
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-quote fade-in">在湍流中愈磨愈圆的石子</p>
+      <h1 class="hero-title fade-in-up delay-1">河底诗人之诗</h1>
+      <p class="hero-subtitle fade-in-up delay-2">POETRY AS RESISTANCE</p>
+      <p class="hero-tagline fade-in-up delay-3">
+        一个关于「溺水者」与「点灯人」的诗集。<br>
+        在这里，诗歌不是博物馆里的展品，而是对抗「理性幸福论」的最后武器。<br>
+        邀请你走进湖心亭，共饮一壶青梅酒，看雪落西湖，听风织花海。
+      </p>
+      <div class="hero-cta fade-in-up delay-4">
+        <a href="#sections" class="btn btn-primary">
+          <span>探索三辑</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       互动问答区
+       ============================================ -->
+  <section class="qa-section" id="qa">
+    <h2 class="section-title fade-in-up" style="text-align: center; color: #d4af37;">河底诗人的问答</h2>
+    <p class="section-desc fade-in-up delay-1" style="text-align: center;">
+      点击问题，窥见诗人的内心独白
+    </p>
+    
+    <div class="qa-list" style="margin-top: 48px;">
+      <div class="qa-item fade-in-up delay-2">
+        <div class="qa-question">
+          <h3>不被雨淋湿的方法是什么？</h3>
+          <span class="qa-toggle">+</span>
+        </div>
+        <div class="qa-answer">
+          <p>溺在一泓湖里。</p>
+        </div>
+      </div>
+      
+      <div class="qa-item fade-in-up delay-2">
+        <div class="qa-question">
+          <h3>但是为什么要向世人证明？</h3>
+          <span class="qa-toggle">+</span>
+        </div>
+        <div class="qa-answer">
+          <p>月亮弓起身来，自以为是虾米。</p>
+        </div>
+      </div>
+      
+      <div class="qa-item fade-in-up delay-3">
+        <div class="qa-question">
+          <h3>已知结局不完美，还要为之奋斗吗？</h3>
+          <span class="qa-toggle">+</span>
+        </div>
+        <div class="qa-answer">
+          <p>只有虚假的花朵永不凋零。</p>
+        </div>
+      </div>
+      
+      <div class="qa-item fade-in-up delay-3">
+        <div class="qa-question">
+          <h3>短暂的幸福是奖励还是惩罚？</h3>
+          <span class="qa-toggle">+</span>
+        </div>
+        <div class="qa-answer">
+          <p>太阳的始终是旭日也是夕阳。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       核心思想区
+       ============================================ -->
+  <section class="core-idea" id="core">
+    <div class="core-container">
+      <span class="section-tag fade-in-up">Core Philosophy</span>
+      <h2 class="section-title fade-in-up delay-1" style="color: #d4af37;">在现代结构性困境中<br>以诗歌创造生命</h2>
+      
+      <p class="core-quote fade-in-up delay-2">
+        当AI可以写诗、算法规划幸福、理性成为唯一的合法性来源时，<br>
+        <span style="color: #dc143c;">人还剩下什么？</span>
+      </p>
+
+      <p class="core-desc fade-in-up delay-3">
+        河底诗人的回答是：诗歌不是对现实的装饰，而是对现实的重构。<br>
+        生命不是被理性规划出来的，而是在书写中被发明出来的。<br>
+        诗中的每一个意象——桂花、枫叶、雪、灯、酒——都是对另一种可能生活的召唤。
+      </p>
+
+      <!-- AI vs 诗人对比 -->
+      <div class="contrast-cards fade-in-up delay-4">
+        <div class="contrast-card ai">
+          <h4>// AI_says</h4>
+          <p>
+            "用户您好，正在为您自动规划行程……<br><br>
+            此处的液体水结晶后形成的固态聚合体……<br><br>
+            没有一个理性的人愿意为'西湖龙井'的名号花冤枉钱。"
+          </p>
+        </div>
+        <div class="contrast-divider">VS</div>
+        <div class="contrast-card poet">
+          <h4>// poet_answer</h4>
+          <p>
+            "顶着风雪去湖心亭找不存在的人"<br><br>
+            "与金陵人共饮，好久不见不是因为见过，<br>而是因为总会相见"<br><br>
+            "他的屋子四面漏风，但他总是固执地再把灯点上"
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       三个辑子展示
+       ============================================ -->
+  <section class="sections" id="sections">
+    <div class="section-header">
+      <span class="section-tag fade-in-up">Collection</span>
+      <h2 class="section-title fade-in-up delay-1" style="color: #d4af37;">三辑概览</h2>
+      <p class="section-desc fade-in-up delay-2">
+        湖心亭 · 春山 · 看雪 —— 从溺水的抒情到点灯的信念
+      </p>
+    </div>
+
+    <div class="poem-sections">
+      <!-- 辑一：湖心亭 -->
+      <div class="poem-section fade-in-up delay-2">
+        <div class="poem-visual">
+          <div class="poem-number">壹</div>
+          <div class="poem-cover">
+            <img src="huxinting.jpg" alt="湖心亭风景图" class="cover-image">
+          </div>
+        </div>
+        <div class="poem-card">
+          <h3 class="poem-card-title" style="color: #d4af37;">辑一 · 湖心亭</h3>
+          <p class="poem-card-subtitle">溺水的抒情者</p>
+          <p class="poem-card-desc">
+            本辑主要是作者的现代诗，呈现诗人在结构性困境中的挣扎与自救。
+            湖心亭是避世之所，也是精神的战场——诗人在这里不是逃避，
+            而是选择「溺在一泓湖里」以抵抗被AI、理性与功利逻辑彻底淹没。
+            辑名取自张岱《湖心亭看雪》，既是致敬古典文人的孤傲，
+            也暗喻当代诗人们只能在文本的孤岛上重逢。
+          </p>
+          <ul class="poem-works">
+            <li>《风会织起花海》—— 写给「墙垒」中的孤独者，拆墙为桥的宣言</li>
+            <li>《望君，忘君》—— 对于时间和自愈的思考</li>
+            <li>《落》—— 对于人性最本真的悲伤</li>
+          </ul>
+          <div class="poem-quotes">
+            <p>「庄园变为花海，葬在哪里，都值得青睐。」</p>
+            <p>「深海的鱼会忘记孤独，就像我忘记了孤独。」</p>
+            <p>「枫叶从不会突然变红，只是在你看不见的日子里，积久了血，才敢在枯落前，再见一面。」</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 辑二：春山 -->
+      <div class="poem-section fade-in-up delay-3">
+        <div class="poem-visual">
+          <div class="poem-number">贰</div>
+          <div class="poem-cover">
+            <img src="chunshan.jpg" alt="春山风景图" class="cover-image">
+          </div>
+        </div>
+        <div class="poem-card">
+          <h3 class="poem-card-title" style="color: #d4af37;">辑二 · 春山</h3>
+          <p class="poem-card-subtitle">古典文本的现代重写</p>
+          <p class="poem-card-desc">
+            本辑是对中国古典诗词的「叛逆式致敬」——不是翻译或解读，
+            而是以现代人的情感结构重新进入《关雎》《卖炭翁》《渔家傲》等经典文本。
+            诗人通过改写、续写、代入，让古人面对当代的异化困境。
+            辑名「春山」取自「山有木兮木有枝」，寓意古典是永远可以回去的故土，
+            但回去的方式只能是「带着今天的伤口」。
+          </p>
+          <ul class="poem-works">
+            <li>《山有木兮木有枝》（改编《关雎》）—— 越女多情与半生误会的叙事长诗</li>
+            <li>《不再烧炭》（续写《卖炭翁》）—— 唐代宫市与当代权力结构的互文</li>
+            <li>《雁来了》（改编《渔家傲·秋思》）—— 江南与塞北的双重乡愁</li>
+          </ul>
+          <div class="poem-quotes">
+            <p>「他不知，江南好啊，风景旧曾谙。江南好啊，江南是一种春天的感觉。」</p>
+            <p>「剑下最扎扎实实的家国，便是男儿心中最温温细细的浪漫。」</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 辑三：看雪 -->
+      <div class="poem-section fade-in-up delay-4">
+        <div class="poem-visual">
+          <div class="poem-number">叁</div>
+          <div class="poem-cover">
+            <img src="kanxue.jpg" alt="看雪风景图" class="cover-image" style="display: block; margin: 0 auto;">
+          </div>
+        </div>
+        <div class="poem-card">
+          <h3 class="poem-card-title" style="color: #d4af37;">辑三 · 看雪</h3>
+          <p class="poem-card-subtitle">双盲创诗与对话体实验</p>
+          <p class="poem-card-desc">
+            本辑是最具实验性的部分，包含「双盲创诗」互动环节和
+            「金陵人与河底诗人的对话」。辑名「看雪」既呼应辑一湖心亭的雪景，
+            也暗示「看」本身的不确定性——当两个人隔着未知的问题与答案
+            「看同一场雪」，默契与错位共同构成了诗意的生成机制。
+            这是对AI时代「沟通」本质的回应。
+          </p>
+          <ul class="poem-works">
+            <li>《双盲创诗互动环节》—— 12个问题与12个答案的拼贴游戏</li>
+            <li>《金陵人和河底诗人的对话》—— 碎片化对话中的哲学追问</li>
+          </ul>
+          <div class="poem-quotes">
+            <p>「阳光也是对拉普兰人的恩赐」</p>
+            <p>「缘分，不是一场不出门就能避开的雨。」</p>
+            <p>「月亮弓起身来，自以为是虾米」</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       关于作者区
+       ============================================ -->
+  <section class="about" id="about">
+    <div class="about-container">
+      <div class="about-visual fade-in-up">
+        <div class="about-frame">
+          <img src="author.jpg" alt="作者介绍配图" style="width: 100%; height: auto; border-radius: 8px;">
+        </div>
+      </div>
+      <div class="about-content fade-in-up delay-1">
+        <h2>关于作者</h2>
+        <p>
+          深圳中学的一名普通高中生，在课业之余坚持诗歌创作。
+          《河底诗人之诗》是我的第一本诗集，收录了高中生活中的思考与感悟。
+        </p>
+        <p>
+          这本诗集的核心是：在AI时代，当算法可以生成文本、理性成为唯一标准时，
+          人如何证明自己的存在？答案是：诗歌不是对现实的装饰，而是对现实的重构。
+        </p>
+        <p>
+          写作是一种反抗——在分数至上的教育体系中，在充满竞争的社会里，
+          诗歌给了我一个可以安静思考、认真感受的空间。
+          河底诗人不是溺亡者，而是选择沉入深处、在黑暗中点燃灯火的人。
+        </p>
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <div class="highlight-number">3</div>
+            <div class="highlight-label">诗歌辑子</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-number">170页</div>
+            <div class="highlight-label">原创诗篇</div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-number">¥25</div>
+            <div class="highlight-label">售价</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       页脚
+       ============================================ -->
+  <footer class="footer">
+    <p class="footer-quote fade-in">
+      「谢谢你，金陵人，能带着诗意的心情陪我走到这里。」
+    </p>
+    <p class="purchase-note">
+      📍 购买途径：深圳中学跳蚤市场 · 售价 ¥25
+    </p>
+    <p style="font-size: 16px; color: #888; margin-top: 16px;">
+      微信：Steven_Chen0602 &nbsp;|&nbsp; 电话：18675527178 &nbsp;|&nbsp; 视频号：寒哥666
+    </p>
+    <p>
+      © 2026 河底诗人之诗 · 陈若寒 著 · 深圳中学
+    </p>
+  </footer>
+
+  <!-- ============================================
+       JavaScript - 交互与动画
+       ============================================ -->
+  <script>
+    // 页面加载完成后初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      
+      // 平滑滚动导航
+      document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          const targetElement = document.querySelector(targetId);
+          
+          if (targetElement) {
+            const navbarHeight = 72;
+            const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+            
+            window.scrollTo({
+              top: targetPosition,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+      // 滚动时导航高亮
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-links a');
+      
+      window.addEventListener('scroll', function() {
+        let current = '';
+        
+        sections.forEach(function(section) {
+          const sectionTop = section.offsetTop - 120;
+          if (window.pageYOffset >= sectionTop) {
+            current = section.getAttribute('id');
+          }
+        });
+        
+        navLinks.forEach(function(link) {
+          link.style.color = '';
+          if (link.getAttribute('href') === '#' + current) {
+            link.style.color = '#10b981';
+          }
+        });
+      });
+
+      // 问答点击交互
+      document.querySelectorAll('.qa-question').forEach(function(question) {
+        question.addEventListener('click', function() {
+          const qaItem = this.closest('.qa-item');
+          const isActive = qaItem.classList.contains('active');
+          
+          // 关闭所有其他问答
+          document.querySelectorAll('.qa-item').forEach(function(item) {
+            item.classList.remove('active');
+          });
+          
+          // 切换当前问答状态
+          if (!isActive) {
+            qaItem.classList.add('active');
+          }
+        });
+      });
+
+      // 按钮点击涟漪效果
+      document.querySelectorAll('.btn').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+          const rect = btn.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          
+          const ripple = document.createElement('span');
+          ripple.style.cssText = 
+            'position: absolute;' +
+            'width: 10px;' +
+            'height: 10px;' +
+            'background: rgba(255,255,255,0.3);' +
+            'border-radius: 50%;' +
+            'transform: scale(0);' +
+            'animation: ripple 0.6s linear;' +
+            'left: ' + x + 'px;' +
+            'top: ' + y + 'px;';
+          
+          btn.appendChild(ripple);
+          setTimeout(function() {
+            ripple.remove();
+          }, 600);
+        });
+      });
+
+      // 添加涟漪动画样式
+      if (!document.getElementById('ripple-style')) {
+        const style = document.createElement('style');
+        style.id = 'ripple-style';
+        style.textContent = '@keyframes ripple { to { transform: scale(30); opacity: 0; } }';
+        document.head.appendChild(style);
+      }
+
+      // 滚动触发动画
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.poem-section, .contrast-card').forEach(function(el) {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(40px)';
+        el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        observer.observe(el);
+      });
+    });
+  </script>
+</body>
+</html>
