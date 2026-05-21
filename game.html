@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="诗句拼图游戏 - 从汉字中寻找诗意">
+  <title>诗句拼图 | 河底诗人之诗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.cn">
+  <link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin>
+  <link href="https://fonts.googleapis.cn/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-dark: #047857;
+      --gold: #c9a227;
+      --gold-light: #d4af37;
+      --bg-dark: #0d0d0d;
+      --bg-card: rgba(26, 26, 26, 0.95);
+      --text-primary: #f0fdf4;
+      --text-muted: #9ca3af;
+      --font-serif: 'Ma Shan Zheng', 'ZCOOL XiaoWei', serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-serif);
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: 
+        radial-gradient(ellipse at 20% 20%, rgba(5, 150, 105, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(201, 162, 39, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* 模式选择界面 */
+    .mode-select {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--bg-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .mode-select.hidden {
+      display: none;
+    }
+
+    .mode-title {
+      font-size: 42px;
+      color: var(--gold);
+      margin-bottom: 16px;
+      text-shadow: 0 0 20px rgba(201, 162, 39, 0.3);
+    }
+
+    .mode-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 48px;
+      text-align: center;
+    }
+
+    .mode-buttons {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .mode-btn {
+      width: 200px;
+      padding: 32px 24px;
+      background: var(--bg-card);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(201, 162, 39, 0.2);
+    }
+
+    .mode-btn h3 {
+      font-size: 28px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .mode-btn p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .mode-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .back-to-home {
+      margin-top: 48px;
+      padding: 12px 32px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: var(--font-serif);
+      font-size: 16px;
+    }
+
+    .back-to-home:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* 导航栏 */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(13, 13, 13, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 1000;
+      padding: 16px 24px;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* 主内容 */
+    main {
+      padding-top: 100px;
+      padding-bottom: 60px;
+      min-height: 100vh;
+    }
+
+    .game-header {
+      text-align: center;
+      padding: 40px 20px 30px;
+    }
+
+    .game-header h1 {
+      font-size: 36px;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .game-header p {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    .difficulty-badge {
+      display: inline-block;
+      padding: 4px 16px;
+      background: rgba(201, 162, 39, 0.2);
+      border-radius: 20px;
+      font-size: 14px;
+      color: var(--gold);
+      margin-top: 12px;
+    }
+
+    /* 游戏区域容器 */
+    .games-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* 单游戏模式 */
+    .games-container.single-mode {
+      max-width: 800px;
+    }
+
+    .games-container.single-mode .game-section {
+      flex: 1 1 100%;
+    }
+
+    /* 游戏区块 */
+    .game-section {
+      flex: 1 1 500px;
+      max-width: 600px;
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .game-title {
+      font-size: 24px;
+      color: var(--gold);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    /* 选择区域 */
+    .selection-area {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      padding: 16px;
+      min-height: 60px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .selection-area .placeholder {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .selection-char {
+      display: inline-block;
+      padding: 8px 12px;
+      background: var(--primary);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 18px;
+    }
+
+    .selection-char:hover {
+      background: var(--primary-dark);
+      transform: scale(1.05);
+    }
+
+    /* 汉字格子 */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .games-container.single-mode .char-grid {
+      grid-template-columns: repeat(8, 1fr);
+    }
+
+    .char-cell {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      font-size: 22px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .char-cell:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--gold);
+    }
+
+    .char-cell.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .char-cell.completed {
+      background: transparent;
+      border-color: transparent;
+      color: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* 按钮 */
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--bg-dark);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+    }
+
+    /* 状态 */
+    .status {
+      text-align: center;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .status.success {
+      background: rgba(5, 150, 105, 0.2);
+      color: #34d399;
+    }
+
+    .status.error {
+      background: rgba(239, 68, 68, 0.2);
+      color: #f87171;
+    }
+
+    .status.info {
+      background: rgba(201, 162, 39, 0.2);
+      color: var(--gold);
+    }
+
+    /* 提示和答案 */
+    .hint-box, .answer-box {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 16px;
+      display: none;
+    }
+
+    .hint-box.show, .answer-box.show {
+      display: block;
+    }
+
+    .hint-title, .answer-title {
+      font-size: 14px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .hint-poems, .answer-poems {
+      color: var(--text-primary);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .answer-poems {
+      color: var(--gold);
+    }
+
+    /* 完成弹窗 */
+    .modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 3000;
+      padding: 20px;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      max-width: 400px;
+      border: 1px solid var(--gold);
+    }
+
+    .modal-content h2 {
+      font-size: 32px;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .modal-content p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* 响应式 */
+    @media (max-width: 768px) {
+      .mode-title {
+        font-size: 32px;
+      }
+
+      .mode-buttons {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .mode-btn {
+        width: 100%;
+        max-width: 280px;
+      }
+
+      .game-header h1 {
+        font-size: 28px;
+      }
+
+      .games-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .game-section {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+
+      .char-cell {
+        font-size: 18px;
+      }
+
+      .char-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+
+      .games-container.single-mode .char-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    /* 动画 */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.6s ease forwards;
+    }
+  </style>
+</head>
+<body>
+  <!-- 模式选择界面 -->
+  <div class="mode-select" id="modeSelect">
+    <h1 class="mode-title">诗句拼图</h1>
+    <p class="mode-subtitle">从散落的汉字中，寻回诗意的句子</p>
+    
+    <div class="mode-buttons">
+      <div class="mode-btn" onclick="startGame('easy')">
+        <div class="mode-icon">🎯</div>
+        <h3>简单模式</h3>
+        <p>两个方格<br>诗句分开寻找<br>轻松体验</p>
+      </div>
+      
+      <div class="mode-btn" onclick="startGame('hard')">
+        <div class="mode-icon">🔥</div>
+        <h3>困难模式</h3>
+        <p>一个方格<br>所有诗句混合<br>挑战极限</p>
+      </div>
+    </div>
+
+    <button class="back-to-home" onclick="window.location.href='index.html'">返回主页</button>
+  </div>
+
+  <!-- 游戏主界面 -->
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">金陵人</a>
+      <ul class="nav-links">
+        <li><a href="index.html">返回主页</a></li>
+        <li><a href="#" onclick="showModeSelect()">重新选择</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="gameMain" style="display: none;">
+    <div class="game-header">
+      <h1>诗句拼图</h1>
+      <p>点击汉字组成诗句，成功后自动消除</p>
+      <span class="difficulty-badge" id="difficultyBadge"></span>
+    </div>
+
+    <div class="games-container" id="gamesContainer">
+      <!-- 简单模式：两个游戏区 -->
+      <div class="game-section" id="game1">
+        <h3 class="game-title">第一关</h3>
+        <div class="selection-area" id="selection1">
+          <span class="placeholder">点击汉字选择...</span>
+        </div>
+        <div class="char-grid" id="grid1"></div>
+        <div class="status" id="status1"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="submit1" onclick="submitPoem(1)" disabled>确认诗句</button>
+          <button class="btn btn-secondary" onclick="clearSelection(1)">清除选择</button>
+          <button class="btn btn-secondary" onclick="toggleHint(1)">查看提示</button>
+          <button class="btn btn-gold" onclick="toggleAnswer(1)">查看答案</button>
+        </div>
+        <div class="hint-box" id="hint1"></div>
+        <div class="answer-box" id="answer1"></div>
+      </div>
+
+      <div class="game-section" id="game2">
+        <h3 class="game-title">第二关</h3>
+        <div class="selection-area" id="selection2">
+          <span class="placeholder">点击汉字选择...</span>
+        </div>
+        <div class="char-grid" id="grid2"></div>
+        <div class="status" id="status2"></div>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="submit2" onclick="submitPoem(2)" disabled>确认诗句</button>
+          <button class="btn btn-secondary" onclick="clearSelection(2)">清除选择</button>
+          <button class="btn btn-secondary" onclick="toggleHint(2)">查看提示</button>
+          <button class="btn btn-gold" onclick="toggleAnswer(2)">查看答案</button>
+        </div>
+        <div class="hint-box" id="hint2"></div>
+        <div class="answer-box" id="answer2"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 完成弹窗 -->
+  <div class="modal" id="winModal">
+    <div class="modal-content">
+      <h2>🎉 恭喜通关！</h2>
+      <p>你已成功拼出所有诗句</p>
+      <button class="btn btn-gold" onclick="resetAll()">再来一局</button>
+    </div>
+  </div>
+
+  <script>
+    // 诗句数据
+    const POEMS_GROUP_1 = [
+      { text: '雨是一种潮湿而不必悲哀的心情', hint: '雨是...心情' },
+      { text: '灯影是太阳的遗孀', hint: '灯影是...遗孀' },
+      { text: '而人本是东风的浓缩', hint: '而人本...浓缩' }
+    ];
+
+    const POEMS_GROUP_2 = [
+      { text: '月亮的成因令人费解', hint: '月亮...费解' },
+      { text: '而爱本不在逻辑上成立', hint: '而爱...成立' }
+    ];
+
+    const POEMS_ALL = [...POEMS_GROUP_1, ...POEMS_GROUP_2];
+
+    // 游戏配置
+    let currentMode = 'easy';
+    let currentPoems = {};
+
+    // 游戏状态
+    const gameState = {
+      1: { chars: [], selected: [], completed: 0, total: 0, poems: [] },
+      2: { chars: [], selected: [], completed: 0, total: 0, poems: [] }
+    };
+
+    // 显示模式选择
+    function showModeSelect() {
+      document.getElementById('modeSelect').classList.remove('hidden');
+      document.getElementById('gameMain').style.display = 'none';
+    }
+
+    // 开始游戏
+    function startGame(mode) {
+      currentMode = mode;
+      document.getElementById('modeSelect').classList.add('hidden');
+      document.getElementById('gameMain').style.display = 'block';
+      
+      const container = document.getElementById('gamesContainer');
+      const badge = document.getElementById('difficultyBadge');
+      
+      if (mode === 'easy') {
+        container.classList.remove('single-mode');
+        document.getElementById('game2').style.display = 'block';
+        badge.textContent = '简单模式';
+        initEasyMode();
+      } else {
+        container.classList.add('single-mode');
+        document.getElementById('game2').style.display = 'none';
+        badge.textContent = '困难模式';
+        initHardMode();
+      }
+    }
+
+    // 初始化简单模式
+    function initEasyMode() {
+      initGame(1, POEMS_GROUP_1);
+      initGame(2, POEMS_GROUP_2);
+    }
+
+    // 初始化困难模式
+    function initHardMode() {
+      initGame(1, POEMS_ALL);
+    }
+
+    // 初始化游戏
+    function initGame(groupNum, poems) {
+      // 收集所有汉字（包括重复的）
+      const chars = [];
+      poems.forEach(p => {
+        for (let c of p.text) {
+          chars.push(c);
+        }
+      });
+      // 打乱顺序
+      for (let i = chars.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [chars[i], chars[j]] = [chars[j], chars[i]];
+      }
+
+      gameState[groupNum].chars = chars.map(c => ({ char: c, completed: false }));
+      gameState[groupNum].selected = [];
+      gameState[groupNum].completed = 0;
+      gameState[groupNum].total = chars.length;
+      gameState[groupNum].poems = poems;
+
+      renderGrid(groupNum);
+      updateStatus(groupNum);
+      
+      // 设置提示
+      document.getElementById(`hint${groupNum}`).innerHTML = 
+        `<div class="hint-title">可能的诗句</div>
+         <div class="hint-poems">${poems.map(p => p.hint).join('<br>')}</div>`;
+      
+      // 设置答案
+      document.getElementById(`answer${groupNum}`).innerHTML = 
+        `<div class="answer-title">正确答案</div>
+         <div class="answer-poems">${poems.map(p => p.text).join('<br>')}</div>`;
+    }
+
+    // 渲染格子
+    function renderGrid(groupNum) {
+      const grid = document.getElementById(`grid${groupNum}`);
+      const poems = gameState[groupNum].poems;
+      grid.innerHTML = '';
+
+      gameState[groupNum].chars.forEach((item, index) => {
+        const cell = document.createElement('div');
+        cell.className = 'char-cell' + (item.completed ? ' completed' : '');
+        cell.textContent = item.char;
+        cell.dataset.index = index;
+        
+        if (!item.completed) {
+          cell.onclick = () => toggleChar(groupNum, index);
+        }
+        
+        grid.appendChild(cell);
+      });
+    }
+
+    // 点击汉字
+    function toggleChar(groupNum, index) {
+      const state = gameState[groupNum];
+      const cell = document.querySelectorAll(`#grid${groupNum} .char-cell`)[index];
+      
+      if (cell.classList.contains('completed')) return;
+
+      const selIndex = state.selected.indexOf(index);
+      if (selIndex > -1) {
+        state.selected.splice(selIndex, 1);
+        cell.classList.remove('selected');
+      } else {
+        state.selected.push(index);
+        cell.classList.add('selected');
+      }
+
+      updateSelection(groupNum);
+    }
+
+    // 更新选择显示
+    function updateSelection(groupNum) {
+      const state = gameState[groupNum];
+      const area = document.getElementById(`selection${groupNum}`);
+      const submitBtn = document.getElementById(`submit${groupNum}`);
+
+      if (state.selected.length === 0) {
+        area.innerHTML = '<span class="placeholder">点击汉字选择...</span>';
+        submitBtn.disabled = true;
+      } else {
+        const chars = state.selected.map(i => {
+          const char = state.chars[i].char;
+          return `<span class="selection-char" onclick="removeSelection(${groupNum}, ${i})">${char}</span>`;
+        }).join('');
+        area.innerHTML = chars;
+        submitBtn.disabled = false;
+      }
+    }
+
+    // 移除选择
+    function removeSelection(groupNum, index) {
+      const state = gameState[groupNum];
+      const selIndex = state.selected.indexOf(index);
+      if (selIndex > -1) {
+        state.selected.splice(selIndex, 1);
+        const cell = document.querySelectorAll(`#grid${groupNum} .char-cell`)[index];
+        cell.classList.remove('selected');
+        updateSelection(groupNum);
+      }
+    }
+
+    // 清除选择
+    function clearSelection(groupNum) {
+      const state = gameState[groupNum];
+      state.selected.forEach(i => {
+        const cell = document.querySelectorAll(`#grid${groupNum} .char-cell`)[i];
+        if (cell) cell.classList.remove('selected');
+      });
+      state.selected = [];
+      updateSelection(groupNum);
+      hideStatus(groupNum);
+    }
+
+    // 提交诗句
+    function submitPoem(groupNum) {
+      const state = gameState[groupNum];
+      const poems = state.poems;
+      const selectedText = state.selected.map(i => state.chars[i].char).join('');
+      
+      // 检查是否匹配某个诗句
+      const matchedPoem = poems.find(p => p.text === selectedText);
+      
+      if (matchedPoem) {
+        // 成功匹配
+        showStatus(groupNum, `✓ 正确！「${selectedText}」`, 'success');
+        
+        // 标记这些字为已完成
+        state.selected.forEach(i => {
+          state.chars[i].completed = true;
+        });
+        
+        state.selected = [];
+        state.completed += matchedPoem.text.length;
+        
+        // 重新渲染
+        setTimeout(() => {
+          renderGrid(groupNum);
+          updateSelection(groupNum);
+          hideStatus(groupNum);
+          
+          // 检查是否完成
+          checkWin();
+        }, 800);
+      } else {
+        showStatus(groupNum, '✗ 未匹配到诗句，请重试', 'error');
+      }
+    }
+
+    // 检查是否通关
+    function checkWin() {
+      if (currentMode === 'easy') {
+        const allCompleted = gameState[1].chars.every(c => c.completed) && 
+                            gameState[2].chars.every(c => c.completed);
+        if (allCompleted) {
+          document.getElementById('winModal').classList.add('show');
+        }
+      } else {
+        const allCompleted = gameState[1].chars.every(c => c.completed);
+        if (allCompleted) {
+          document.getElementById('winModal').classList.add('show');
+        }
+      }
+    }
+
+    // 更新状态
+    function updateStatus(groupNum) {
+      const state = gameState[groupNum];
+      const remaining = state.chars.filter(c => !c.completed).length;
+      // 可选：显示剩余汉字数
+    }
+
+    // 显示状态
+    function showStatus(groupNum, message, type) {
+      const status = document.getElementById(`status${groupNum}`);
+      status.textContent = message;
+      status.className = `status ${type}`;
+    }
+
+    // 隐藏状态
+    function hideStatus(groupNum) {
+      const status = document.getElementById(`status${groupNum}`);
+      status.className = 'status';
+      status.textContent = '';
+    }
+
+    // 切换提示
+    function toggleHint(groupNum) {
+      const hint = document.getElementById(`hint${groupNum}`);
+      hint.classList.toggle('show');
+    }
+
+    // 切换答案
+    function toggleAnswer(groupNum) {
+      const answer = document.getElementById(`answer${groupNum}`);
+      answer.classList.toggle('show');
+    }
+
+    // 重置游戏
+    function resetAll() {
+      document.getElementById('winModal').classList.remove('show');
+      showModeSelect();
+    }
+  </script>
+</body>
+</html>
